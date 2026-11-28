@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>VOXORA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f5ff;--card:#fff;--tx:#12163a;--mut:#5a6090;--ac:#6d4aff;--ac2:#4aa8ff;--bd:#dcdff5;--ok:#0a8a4a;--warn:#b86e00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080b24;--card:#131840;--tx:#eef0ff;--mut:#9aa2d6;--bd:#272d6b;--ok:#4be08c;--warn:#ffc463}}
+:root[data-theme="dark"]{--bg:#080b24;--card:#131840;--tx:#eef0ff;--mut:#9aa2d6;--bd:#272d6b;--ok:#4be08c;--warn:#ffc463}
+*{box-sizing:border-box}html{color-scheme:light dark}body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:auto;padding:16px}
+header{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:30px;letter-spacing:3px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--mut);font-size:14px}
+select,button,input{font:inherit;color:var(--tx)}
+select,.b{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+.b:hover{border-color:var(--ac)}.pri{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border:0}
+.hero{text-align:center;margin:18px 0}
+#mic{width:120px;height:120px;border-radius:50%;border:0;color:#fff;font-size:44px;cursor:pointer;background:radial-gradient(circle at 30% 30%,var(--ac2),var(--ac));box-shadow:0 0 0 0 rgba(109,74,255,.5);animation:p 2.4s infinite}
+#mic.on{animation:p .8s infinite;background:radial-gradient(circle,#ff5d8f,var(--ac))}
+@keyframes p{70%{box-shadow:0 0 0 28px rgba(109,74,255,0)}100%{box-shadow:0 0 0 0 rgba(109,74,255,0)}}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.ti{display:flex;gap:8px;max-width:560px;margin:10px auto}.ti input{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;min-height:44px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.svc .b{text-align:left;font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pill{display:inline-block;font-size:12px;border-radius:99px;padding:2px 10px;border:1px solid var(--bd);color:var(--mut);margin:2px 2px 2px 0}
+.demo{color:var(--warn);border-color:var(--warn)}.ver{color:var(--ok)}
+.trail{display:flex;gap:4px;flex-wrap:wrap;font-size:12px;margin:8px 0}.trail span{padding:3px 8px;border-radius:8px;border:1px solid var(--bd);color:var(--mut)}.trail .a{background:var(--ac);color:#fff;border-color:var(--ac)}
+.say{font-size:20px;text-align:center;min-height:30px}.you{color:var(--mut);text-align:center;font-size:15px}
+svg.map{width:100%;height:auto;border-radius:12px;background:var(--bg);border:1px solid var(--bd)}
+.seats{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-width:360px}
+.s{aspect-ratio:1;border-radius:6px;border:1px solid var(--bd);background:var(--card);cursor:pointer;font-size:11px;color:var(--tx)}.s.t{background:#8884;cursor:not-allowed;color:var(--mut)}.s.sel{background:var(--ac);color:#fff}
+.sc{padding:12px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;margin-top:8px}
+h3{margin:0 0 6px;font-size:19px}small{color:var(--mut)}
+.lvl{width:min(260px,70%);height:8px;border-radius:99px;background:var(--bd);margin:12px auto 0;overflow:hidden}.lvl i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac2),var(--ac));transition:width .06s}
+#mic{transition:transform .06s}
+</style></head><body><div class="w">
+<header><div><h1>VOXORA</h1><div class="tag" id="tag"></div></div>
+<div class="row" style="margin:0"><select id="lang" onchange="setLang()"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option></select>
+<button class="b" id="vt" onclick="speakOn=!speakOn;this.textContent=speakOn?'🔊':'🔇'">🔊</button>
+<button class="b" onclick="var r=document.documentElement;r.dataset.theme=(r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))=='dark'?'light':'dark'">◐</button></div></header>
+<div class="hero"><h2 id="hi" style="margin:6px 0"></h2><button id="mic" onclick="listen()" aria-label="Tap and speak">🎤</button><div id="tap" style="margin-top:8px;font-weight:600"></div>
+<div class="lvl" aria-hidden="true"><i id="lv"></i></div><div class="row"><button class="b" id="hfb" onclick="toggleHF()">🎧 Hands-free: off</button></div><div class="you" id="you"></div><div class="say" id="say"></div><div id="micfix"></div></div>
+<div class="ti"><input id="txt" placeholder="…or type" onkeydown="if(event.key=='Enter')send()"><button class="b pri" onclick="send()">➤</button></div>
+<div class="svc"><button class="b" onclick="run('Find wireless headphones under 2000')">🛒 Online Shopping</button><button class="b" onclick="run('Find shops near me selling headphones')">📍 Nearby Local Stores</button><button class="b" onclick="run('Find a good movie playing near me tonight')">🎬 Movie Discovery &amp; Booking</button></div>
+<div class="row"><button class="b pri" onclick="journey()">▶ Run the full demo journey</button>
+<button class="b" onclick="run('Show something cheaper')">Cheaper</button><button class="b" onclick="run('Compare the first two')">Compare first two</button><button class="b" onclick="run('Which shop is cheapest')">Cheapest shop</button><button class="b" onclick="run('Navigate me there')">Navigate</button><button class="b" onclick="run('Show Kannada movies')">Kannada movies</button><button class="b" onclick="run('Show evening shows')">Evening shows</button></div>
+<div class="trail" id="trail"></div><div id="out"></div>
+<div class="card"><b>Recent</b> <span id="hist"><small>—</small></span></div>
+<p class="tag">Demo Mode: all products, shops, prices, stock, movies, theatres and seats below are <b>sample data</b>, not verified live information. Production wiring (Gemini, LangGraph, Google Maps, TMDB, FastAPI) is described in your spec; this page simulates that pipeline in the browser.</p>
+</div>
+<script>
+const L={en:['en-IN','Hello! What are you looking for today?','Tap and Speak','Listening…','Here are your results.','Nothing found. Try again.','Check the details, then continue with the provider.'],
+kn:['kn-IN','ನಮಸ್ಕಾರ! ಇಂದು ನೀವು ಏನು ಹುಡುಕುತ್ತಿದ್ದೀರಿ?','ಒತ್ತಿ ಮಾತನಾಡಿ','ಆಲಿಸುತ್ತಿದ್ದೇನೆ…','ಇಲ್ಲಿ ನಿಮ್ಮ ಫಲಿತಾಂಶಗಳಿವೆ.','ಏನೂ ಸಿಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.','ವಿವರ ಪರಿಶೀಲಿಸಿ, ನಂತರ ಮುಂದುವರಿಸಿ.'],
+hi:['hi-IN','नमस्ते! आज आप क्या ढूंढ रहे हैं?','दबाएं और बोलें','सुन रहा हूँ…','ये रहे आपके परिणाम।','कुछ नहीं मिला। फिर कोशिश करें।','विवरण जांचें, फिर आगे बढ़ें।'],
+ta:['ta-IN','வணக்கம்! இன்று என்ன தேடுகிறீர்கள்?','தட்டி பேசுங்கள்','கேட்கிறேன்…','உங்கள் முடிவுகள் இதோ.','எதுவும் கிடைக்கவில்லை. மீண்டும் முயற்சிக்கவும்.','விவரங்களைப் பார்த்து தொடரவும்.'],
+te:['te-IN','నమస్కారం! ఈ రోజు మీరు ఏమి వెతుకుతున్నారు?','నొక్కి మాట్లాడండి','వింటున్నాను…','మీ ఫలితాలు ఇవిగో.','ఏమీ దొరకలేదు. మళ్లీ ప్రయత్నించండి.','వివరాలు చూసి కొనసాగించండి.'],
+ml:['ml-IN','നമസ്കാരം! ഇന്ന് എന്താണ് തിരയുന്നത്?','അമർത്തി സംസാരിക്കൂ','കേൾക്കുന്നു…','നിങ്ങളുടെ ഫലങ്ങൾ ഇതാ.','ഒന്നും കണ്ടില്ല. വീണ്ടും ശ്രമിക്കൂ.','വിവരങ്ങൾ പരിശോധിച്ച് തുടരൂ.']};
+const P=[{n:'BoomBeat Air Wireless',s:'SampleMart',p:1499,o:2499,r:4.2,rv:3180,d:'2 days',sp:'30h battery · BT 5.3'},{n:'SonicGo Neckband',s:'DemoKart',p:999,o:1799,r:4.0,rv:5210,d:'3 days',sp:'20h · IPX5'},{n:'ZenPods Lite',s:'SampleMart',p:1899,o:2999,r:4.4,rv:1204,d:'1 day',sp:'ANC · 28h'},{n:'TuneMax Over-ear',s:'DemoStore',p:1749,o:2999,r:4.3,rv:2270,d:'4 days',sp:'40mm drivers · 35h'},{n:'PocketBass Mini',s:'DemoKart',p:699,o:1299,r:3.8,rv:890,d:'2 days',sp:'12h · BT 5.0'}];
+const S=[{n:'Sri Ganesha Mobile Accessories',a:'Devaraja Mohalla',d:.8,r:4.5,ph:'+91 00000 00001',p:1550,st:'In stock',x:250,y:90},{n:'Cauvery Gadgets',a:'Sayyaji Rao Rd',d:1.6,r:4.2,ph:'+91 00000 00002',p:1399,st:'Few left',x:110,y:170},{n:'Palace Mobile Hub',a:'Gokulam',d:2.4,r:4.6,ph:'+91 00000 00003',p:1620,st:'In stock',x:310,y:200},{n:'Metro Digital Point',a:'Vijayanagar',d:2.9,r:3.9,ph:'+91 00000 00004',p:null,st:null,x:70,y:50}];
+const M=[{t:'Kaantha Kala',g:'Drama',l:'Kannada',r:8.1,ds:'A village musician’s comeback story.',th:[{n:'DemoPlex Mall',d:1.2,sh:['14:30','18:45','21:30'],pr:220},{n:'Sample Cinemas',d:2.7,sh:['17:15','20:00'],pr:180}]},{t:'Neon Monsoon',g:'Thriller',l:'Hindi',r:7.6,ds:'A detective races a storm to solve a heist.',th:[{n:'DemoPlex Mall',d:1.2,sh:['19:10','22:15'],pr:260}]},{t:'Chandrika',g:'Romance',l:'Tamil',r:7.9,ds:'Two strangers share one rainy week.',th:[{n:'Sample Cinemas',d:2.7,sh:['16:00','19:30'],pr:200}]},{t:'Star Voyage',g:'Sci-Fi',l:'English',r:8.4,ds:'A crew crosses the edge of the map.',th:[{n:'DemoPlex Mall',d:1.2,sh:['15:20','18:00','21:00'],pr:300}]}];
+let lang='en',speakOn=true,ctx={},hist=[],R=null,sel=[];
+const $=i=>document.getElementById(i),t=k=>L[lang][k];
+function setLang(){lang=$('lang').value;$('hi').textContent=t(1);$('tap').textContent=t(2);$('tag').textContent='One Voice. Every Service. Smarter Decisions.'}setLang();
+let hf=false,speaking=false,stream=null,ac=null,an=null,raf=0,peak=0;
+function hfUI(){$('hfb').textContent=hf?'🎧 Hands-free: ON':'🎧 Hands-free: off';$('hfb').classList.toggle('pri',hf)}
+function toggleHF(){hf=!hf;hfUI();if(hf)listen();else{if(R){const o=R;R=null;try{o.abort()}catch(_){}}$('mic').classList.remove('on');$('tap').textContent=t(2);releaseMic()}}
+function say(m){$('say').textContent=m;if(R){const o=R;R=null;try{o.abort()}catch(_){}$('mic').classList.remove('on')}
+if(speakOn&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.lang=t(0);speaking=true;const done=()=>{speaking=false;if(hf&&!R)listen()};u.onend=done;u.onerror=done;speechSynthesis.speak(u)}else if(hf)setTimeout(()=>{if(hf&&!R)listen()},600)}
+async function initMic(){if(stream)return true;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return false;
+try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){stream=null;if(e&&(e.name=='NotAllowedError'||e.name=='SecurityError'))micBlocked();else if(e&&e.name=='NotFoundError')say('No microphone found. Please connect one or type your request.');return false}
+try{ac=new(window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(stream).connect(an);const d=new Uint8Array(an.fftSize);
+(function f(){if(!an)return;an.getByteTimeDomainData(d);let s=0;for(let i=0;i<d.length;i++){const x=(d[i]-128)/128;s+=x*x}const rms=Math.sqrt(s/d.length);peak=Math.max(peak,rms);const lv=Math.min(1,rms*6);$('lv').style.width=(lv*100)+'%';$('mic').style.transform='scale('+(1+lv*.18)+')';raf=requestAnimationFrame(f)})()}catch(_){}
+return true}
+function releaseMic(){cancelAnimationFrame(raf);an=null;if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}if(ac){try{ac.close()}catch(_){}ac=null}$('lv').style.width='0';$('mic').style.transform=''}
+function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){say('Voice input is not supported in this browser. Please use Chrome, Edge or Safari, or type.');return}
+try{speechSynthesis.cancel()}catch(_){}speaking=false;if(R){const o=R;R=null;try{o.abort()}catch(_){}}
+const r=new SR();R=r;r.lang=t(0);r.continuous=false;r.interimResults=true;r.maxAlternatives=3;peak=0;$('micfix').innerHTML='';
+r.onstart=()=>{$('mic').classList.add('on');$('tap').textContent=t(3)};
+r.onend=()=>{if(R!==r)return;R=null;$('mic').classList.remove('on');$('tap').textContent=t(2);if(hf&&!speaking)setTimeout(()=>{if(hf&&!R&&!speaking)listen()},300);else if(!hf&&!speaking)releaseMic()};
+r.onerror=e=>{if(R!==r)return;const c=e.error;if(c=='not-allowed'||c=='service-not-allowed'){hf=false;hfUI();micBlocked()}
+else if(c=='no-speech'){if(!hf)say(an&&peak<.012?'I can’t hear any sound. Check that the right microphone is selected and not muted.':'I didn’t catch that. Tap the mic and speak clearly.')}
+else if(c=='audio-capture'){hf=false;hfUI();say('No microphone found. Please connect one or type your request.')}
+else if(c!='aborted'){hf=false;hfUI();say('Mic problem ('+c+'). Tap to retry, or type.')}};
+r.onresult=e=>{let fin=null,im='';for(let i=e.resultIndex;i<e.results.length;i++){const s=e.results[i];if(s.isFinal){let b=s[0];for(let k=1;k<s.length;k++)if(s[k].confidence>b.confidence)b=s[k];fin=b.transcript}else im+=s[0].transcript}
+if(fin===null){$('you').textContent='“'+im+'…”';return}
+fin=fin.trim();if(!fin)return;$('you').textContent='“'+fin+'”';
+if(/^(stop|stop listening|cancel)$/i.test(fin)){hf=false;hfUI();try{speechSynthesis.cancel()}catch(_){}return}
+run(fin)};
+try{r.start()}catch(_){micBlocked();return}
+initMic()}
+function micBlocked(){const u=location.protocol.startsWith('http')?location.href:'https://claude.ai/artifact/KEcjHXmJ4CaNkebxGyU5Mi';say('The microphone is blocked. See the steps below.');$('micfix').innerHTML='<div class="card"><b>Microphone blocked by the browser</b><ol style="text-align:left;margin:6px 0"><li>Click the 🔒 / tune icon next to the address bar and set <b>Microphone → Allow</b>.</li><li>If VOXORA is shown inside a preview frame, the browser may refuse the mic there. Open it in its own tab:</li></ol><a class="b pri" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="'+u+'">Open VOXORA in a new tab</a> <button class="b" onclick="navigator.mediaDevices&&navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{s.getTracks().forEach(x=>x.stop());$(\'micfix\').innerHTML=\'\';listen()}).catch(()=>say(\'Still blocked. Please allow the microphone in browser settings.\'))">Allow mic &amp; retry</button><br><small>Use Chrome or Edge. Speech recognition needs an internet connection.</small></div>'}
+function send(){const v=$('txt').value.trim();if(v){run(v);$('txt').value=''}}
+const rx={cheap:/cheap|lower|सस्त|ಅಗ್ಗ|ಕಡಿಮೆ|மலிவு|குறைவ|చౌక|తక్కువ|വില കുറ|ചെലവ് കുറ/i,cmp:/compar|तुलना|ಹೋಲಿಕೆ|ஒப்பிட|పోల్చ|താരതമ്യ/i,nav:/navigat|route|direction|नेविगेट|रास्ता|ದಾರಿ|ನ್ಯಾವಿಗೇಟ್|வழி|దారి|വഴി/i,book:/book|बुक|ಬುಕ್|புக்|బుక్|ബുക്ക്/i,eve:/evening|tonight|शाम|ಸಂಜೆ|மாலை|సాయంత్రం|വൈകുന്നേരം/i,mov:/movie|film|cinema|show|सिनेमा|फिल्म|ಸಿನಿಮಾ|ಚಿತ್ರ|படம்|திரைப்பட|సినిమా|చిత్రం|സിനിമ|ചിത്രം/i,sto:/shop|store|near|दुकान|पास|ಅಂಗಡಿ|ಹತ್ತಿರ|கடை|அருகில்|దుకాణం|దగ్గర|കട|അടുത്ത/i,kn:/kannada|ಕನ್ನಡ|कन्नड़|கன்னடம்|కన్నడ|കന്നഡ/i,prod:/headphone|हेडफोन|ಹೆಡ್|ஹெட்|హెడ్|ഹെഡ്|earphone|buy|खरीद|ಖರೀದಿ|வாங்க|కొను|വാങ്ങ/i};
+function run(q){$('you').textContent='“'+q+'”';hist.unshift(q);$('hist').innerHTML=hist.slice(0,4).map(h=>'<span class="pill">'+h.replace(/</g,'&lt;')+'</span>').join('');
+let n=0;const m=q.match(/(\d[\d,]*)/);if(m)n=+m[1].replace(/,/g,'');
+let i='help';if(rx.book.test(q)&&ctx.last=='movie')i='book';else if(rx.nav.test(q))i='nav';else if(rx.cmp.test(q)&&ctx.last=='shop')i='cmp';else if(rx.cheap.test(q)&&ctx.last=='store')i='storecheap';else if(rx.cheap.test(q)&&ctx.last=='shop')i='cheap';else if(/cheapest/i.test(q))i='storecheap';else if(rx.mov.test(q)||rx.eve.test(q)&&ctx.last=='movie')i='movie';else if(rx.sto.test(q))i='store';else if(rx.prod.test(q)||n)i='shop';
+const ag={shop:[2],cheap:[2],cmp:[2],store:[3],storecheap:[3],nav:[3],movie:[4],book:[5],help:[]}[i]||[];
+$('trail').innerHTML=['Voice Understanding','Intent: '+i,'Shopping','Local Discovery','Movie Discovery','Booking','Response'].map((a,k)=>'<span class="'+([0,1,6].includes(k)||ag.includes(k)?'a':'')+'">'+a+'</span>').join('→');
+({shop:()=>shop(n||ctx.b||2000),cheap:()=>shop(Math.round((ctx.min||2000)*.95)),cmp:cmp,store:()=>store(false),storecheap:()=>store(true),nav:nav,movie:()=>movie(q),book:()=>book(q),help:()=>{$('out').innerHTML='';say(t(5))}})[i]()}
+const stars=r=>'★'.repeat(Math.round(r))+' '+r;
+function shop(b){ctx.last='shop';ctx.b=b;const l=P.filter(p=>p.p<=b).sort((a,c)=>(c.r*Math.log(c.rv))/c.p-(a.r*Math.log(a.rv))/a.p);ctx.list=l;ctx.min=l.length?Math.min(...l.map(p=>p.p)):b;
+$('out').innerHTML='<div class="card"><h3>Wireless headphones under ₹'+b.toLocaleString('en-IN')+'</h3><small>Ranked by value (rating × reviews ÷ price). AI pick: '+(l[0]?l[0].n:'none')+'</small><div class="g" style="margin-top:8px">'+l.map((p,k)=>'<div class="card" style="margin:0"><span class="pill demo">DEMO DATA</span>'+(k==0?'<span class="pill ver">AI pick</span>':'')+'<h3>'+(k+1)+'. '+p.n+'</h3><b>₹'+p.p+'</b> <s>₹'+p.o+'</s> <span class="pill">'+Math.round(100-p.p/p.o*100)+'% off</span><br>'+stars(p.r)+' ('+p.rv+')<br><small>'+p.s+' · '+p.sp+'<br>Delivery ~'+p.d+' (not verified)</small><br><span class="pill">Sample link only</span></div>').join('')+'</div></div>';
+say(l.length?t(4):t(5))}
+function cmp(){const l=(ctx.list||[]).slice(0,2);if(l.length<2){say(t(5));return}
+$('out').innerHTML='<div class="card"><h3>Comparison</h3><div class="g">'+l.map(p=>'<div><b>'+p.n+'</b><br>₹'+p.p+'<br>'+stars(p.r)+'<br>'+p.sp+'<br>'+p.d+'</div>').join('')+'</div><p>'+(l[0].p<l[1].p?l[0].n:l[1].n)+' is cheaper; '+(l[0].r>=l[1].r?l[0].n:l[1].n)+' is rated higher.</p></div>';say(t(4))}
+function store(cheap){ctx.last='store';let l=[...S].sort((a,b)=>cheap?(a.p??1e9)-(b.p??1e9):a.d-b.d);ctx.shops=l;ctx.shop=l[0];
+$('out').innerHTML='<div class="card"><h3>Shops near you</h3><small>Simulated GPS: Mysuru centre. Ranked by '+(cheap?'price':'distance')+', with availability.</small>'+mapSvg(l)+'<div class="g">'+l.map((s,k)=>'<div class="card" style="margin:0"><span class="pill demo">DEMO</span><h3>'+(k+1)+'. '+s.n+'</h3>'+s.a+' · '+s.d+' km (~'+Math.round(s.d*4+2)+' min)<br>'+stars(s.r)+' · '+s.ph+'<br><b>'+(s.p?'₹'+s.p+' headphones':'Price not verified')+'</b> · '+(s.st||'Availability unknown')+'</div>').join('')+'</div></div>';say(t(4))}
+function mapSvg(l,route){const r=route;return '<svg class="map" viewBox="0 0 400 260" role="img" aria-label="Map"><path d="M0 130H400M200 0V260M0 40L400 220M80 0L330 260" stroke="var(--bd)" stroke-width="7" fill="none"/>'+(r?'<path d="M200 130L'+r.x+' '+r.y+'" stroke="var(--ac)" stroke-width="4" stroke-dasharray="8 6" fill="none"/>':'')+'<circle cx="200" cy="130" r="9" fill="var(--ac2)"/><text x="212" y="134" font-size="12" fill="var(--tx)">You</text>'+l.map((s,k)=>'<circle cx="'+s.x+'" cy="'+s.y+'" r="13" fill="'+(s.p?'var(--ac)':'#888')+'"/><text x="'+s.x+'" y="'+(s.y+5)+'" text-anchor="middle" font-size="13" fill="#fff">'+(k+1)+'</text>').join('')+'</svg>'}
+function nav(){const s=ctx.shop;if(!s){say(t(5));return}
+$('out').innerHTML='<div class="card"><h3>Route to '+s.n+'</h3>'+mapSvg(ctx.shops,s)+'<p>'+s.d+' km · about '+Math.round(s.d*4+2)+' min (estimate)</p><a class="b pri" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.n+' Mysuru')+'">Open in Google Maps</a></div>';say(t(4))}
+function movie(q){ctx.last='movie';let l=M;if(rx.kn.test(q))l=l.filter(m=>m.l=='Kannada');const ev=rx.eve.test(q)||ctx.ev;ctx.ev=ev;ctx.movies=l;
+$('out').innerHTML='<div class="card"><h3>Movies near you'+(ev?' · evening shows':'')+'</h3><div class="g">'+l.map((m,k)=>{const th=m.th.map(h=>({...h,sh:h.sh.filter(x=>!ev||x>='17:00')})).filter(h=>h.sh.length);return '<div class="card" style="margin:0"><span class="pill demo">DEMO</span><h3>'+m.t+'</h3>'+m.g+' · '+m.l+' · ⭐'+m.r+'<br><small>'+m.ds+'</small>'+th.map(h=>'<p style="margin:6px 0"><b>'+h.n+'</b> · '+h.d+' km · ₹'+h.pr+'<br>'+h.sh.map(x=>'<button class="b" style="padding:4px 10px;min-height:36px" onclick="seats(\''+m.t+'\',\''+h.n+'\',\''+x+'\','+h.pr+')">'+x+'</button>').join(' ')+'</p>').join('')+'</div>'}).join('')+'</div></div><div id="bk"></div>';say(l.length?t(4):t(5))}
+function seats(m,th,x,pr){sel=[];ctx.bk={m,th,x,pr};let h='';for(let k=0;k<32;k++){const tk=[3,4,11,12,13,20,27].includes(k);h+='<button class="s'+(tk?' t':'')+'" '+(tk?'disabled':'onclick="pick('+k+',this)"')+'>'+String.fromCharCode(65+(k>>3))+(k%8+1)+'</button>'}
+$('bk').innerHTML='<div class="card"><h3>'+m+' · '+th+' · '+x+'</h3><small>Sample seat map (greyed = taken). Tap seats, or say “Book two tickets”.</small><div class="seats" style="margin:8px 0">'+h+'</div><div id="sum"></div></div>';$('bk').scrollIntoView({behavior:'smooth'})}
+function pick(k,e){const i=sel.indexOf(k);i<0?sel.push(k):sel.splice(i,1);e.classList.toggle('sel');sum()}
+function sum(){const b=ctx.bk;$('sum').innerHTML=sel.length?'<div class="sc"><b>Summary:</b> '+sel.length+' × ₹'+b.pr+' = <b>₹'+sel.length*b.pr+'</b> (sample price)<br><button class="b pri" onclick="hand()">Continue to provider</button></div>':''}
+function hand(){const b=ctx.bk;$('sum').innerHTML+='<div class="sc">Handoff prepared for the <b>authorized ticket provider</b>. <b>Not booked yet:</b> a booking is confirmed only when the provider confirms it. In this demo no real provider is connected.</div>';say(t(6))}
+function book(q){const w={two:2,दो:2,'ಎರಡು':2,'இரண்டு':2,'రెండు':2,'രണ്ട്':2,'2':2,one:1,three:3,'3':3};let c=1;for(const k in w)if(q.toLowerCase().includes(k)){c=w[k];break}
+const m=(ctx.movies||M)[0],h=m.th[0];seats(m.t,h.n,h.sh[h.sh.length-1],h.pr);const free=[0,1,2,5,6,7].slice(0,c);document.querySelectorAll('.s').forEach((e,k)=>{if(free[k-8*1+8]===undefined&&0){}});
+const els=[...document.querySelectorAll('.s:not(.t)')].slice(8,8+c);els.forEach(e=>e.click());say(c+' × '+m.t+' · '+t(6))}
+function journey(){const s=['Find wireless headphones under 2000','Find shops near me selling headphones','Which shop is cheapest','Navigate me there','Find a good movie playing near me tonight','Show evening shows','Book two tickets'];let i=0;(function nx(){if(i<s.length){run(s[i++]);setTimeout(nx,4200)}})()}
+</script></body></html>
