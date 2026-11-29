@@ -1,0 +1,3 @@
+[submodule "voxora"]
+	path = voxora
+	url = https://github.com/dhanyajyalavatti/voxora.git
