@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "start": "vite --host 127.0.0.1"
+    "start": "vite --host 127.0.0.1",
+    "build:server": "vite build --mode production"
   },
   "devDependencies": {
     "vite": "^6.0.0"

@@ -1,0 +1,10 @@
+services:
+  vite:
+    image: voxora-vite
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: development
+    ports:
+      - "3000:3000"
